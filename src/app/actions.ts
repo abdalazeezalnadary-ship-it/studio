@@ -23,7 +23,7 @@ export async function handleGenerateItems(input: GenerateMenuItemsInput) {
     // Add placeholder image data to the generated items
     const itemsWithImages = result.menuItems.map(item => ({
       ...item,
-      id: `${input.section}-${item.name.replace(/\s+/g, '-')}-${Date.now()}`,
+      id: `${input.section}-${item.name.replace(/\s+/g, '-')}-${Math.random().toString(36).substring(2, 9)}`,
       imageUrl: genericImage.imageUrl,
       imageHint: genericImage.imageHint,
     }));
